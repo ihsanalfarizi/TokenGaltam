@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pembuat Token (ADMIN)</title>
+<style>
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{display:flex;align-items:center;justify-content:center;padding:20px;font-family:'Segoe UI',Arial,sans-serif;color:#EEF3F0;
+  background:radial-gradient(800px 360px at 50% -80px,rgba(27,122,58,.38),transparent 70%),#0F1417}
+.card{width:100%;max-width:440px;background:#1C2429;border:2px solid #1E8E3E;border-radius:18px;padding:28px 24px;text-align:center;box-shadow:0 16px 44px rgba(0,0,0,.45)}
+h1{margin:0 0 4px;font-size:24px;color:#34C873}
+.sub{margin:0 0 22px;font-size:14px;color:#9FB0A8}
+label{display:block;margin:0 0 8px;text-align:left;font-size:13px;font-weight:700;letter-spacing:.5px;color:#9FB0A8}
+input{display:block;width:100%;height:58px;padding:0 14px;font:800 24px/1 'Segoe UI',Arial,sans-serif;text-align:center;text-transform:uppercase;letter-spacing:3px;color:#000;background:#fff;border:3px solid #1E8E3E;border-radius:12px;outline:none}
+input:focus{border-color:#34C873;box-shadow:0 0 0 4px rgba(52,200,115,.25)}
+input::placeholder{color:#9AA5A0;font-weight:600;letter-spacing:1px;font-size:16px}
+.arrow{margin:14px 0 6px;color:#34C873;font-size:22px;line-height:1}
+.out{display:flex;align-items:center;justify-content:center;width:100%;min-height:62px;padding:10px 12px;font:800 26px/1.2 'Segoe UI',Arial,sans-serif;letter-spacing:2px;color:#0B3D1E;background:#E6F5EC;border-radius:12px;user-select:all;word-break:break-all}
+.out.empty{color:#7C8F86;font-size:18px;font-weight:600;letter-spacing:0;background:#26343B}
+button{display:block;width:100%;margin-top:14px;padding:14px;font:700 17px 'Segoe UI',Arial,sans-serif;color:#fff;background:linear-gradient(180deg,#1FA35C,#137E43);border:0;border-radius:12px;cursor:pointer}
+button:hover{filter:brightness(1.08)}button:disabled{opacity:.4;cursor:not-allowed;filter:none}
+.warn{margin-top:18px;font-size:12px;color:#9FB0A8}
+</style>
+</head>
+<body>
+<main class="card">
+  <h1>Pembuat Token</h1>
+  <p class="sub">Khusus ADMIN</p>
+  <label for="d">KODE PERANGKAT</label>
+  <input id="d" type="text" maxlength="9" placeholder="123456" inputmode="text" autocomplete="off" spellcheck="false">
+  <div class="arrow">▼</div>
+  <div class="out empty" id="o">Token akan muncul di sini</div>
+  <button id="c" type="button" disabled>Salin Token</button>
+  <div class="warn">Jangan bagikan file ini ke siapa pun.</div>
+</main>
+<script>
+var SECRET="7a32fce37f0201d972e152bc";
+function sha256(ascii){function r(v,a){return(v>>>a)|(v<<(32-a))}var mp=Math.pow,mx=mp(2,32),res='',w=[],hs=[],k=[],pc=0,ic={};for(var c=2;pc<64;c++){if(!ic[c]){for(var i=0;i<313;i+=c)ic[i]=c;hs[pc]=(mp(c,.5)*mx)|0;k[pc++]=(mp(c,1/3)*mx)|0}}
+hs=hs.slice(0,8);ascii=unescape(encodeURIComponent(ascii))+'\x80';var len=ascii.length,n;while(ascii.length%64-56)ascii+='\x00';for(i=0;i<ascii.length;i++){n=ascii.charCodeAt(i);w[i>>2]|=n<<((3-i)%4)*8}
+w[w.length]=((len-1)*8/mx)|0;w[w.length]=(len-1)*8;
+for(var j=0;j<w.length;){var W=w.slice(j,j+=16),o=hs;hs=hs.slice(0,8);for(i=0;i<64;i++){var w15=W[i-15],w2=W[i-2],a=hs[0],e=hs[4],t1=hs[7]+(r(e,6)^r(e,11)^r(e,25))+((e&hs[5])^(~e&hs[6]))+k[i]+(W[i]=i<16?W[i]:(W[i-16]+(r(w15,7)^r(w15,18)^(w15>>>3))+W[i-7]+(r(w2,17)^r(w2,19)^(w2>>>10)))|0),t2=(r(a,2)^r(a,13)^r(a,22))+((a&hs[1])^(a&hs[2])^(hs[1]&hs[2]));hs=[(t1+t2)|0].concat(hs);hs[4]=(hs[4]+t1)|0}
+for(i=0;i<8;i++)hs[i]=(hs[i]+o[i])|0}
+for(i=0;i<8;i++)for(j=3;j+1;j--){var b=(hs[i]>>(j*8))&255;res+=(b<16?'0':'')+b.toString(16)}return res}
+function makeToken(secret,dev){var h=sha256(secret+'|'+dev),A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',s='';for(var i=0;i<8;i++)s+=A[parseInt(h.substr(i*2,2),16)%32];return 'GALTAM-'+s.slice(0,4)+'-'+s.slice(4)}
+var d=document.getElementById('d'),o=document.getElementById('o'),c=document.getElementById('c'),cur='';
+d.addEventListener('input',function(){
+  var v=d.value.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,8);
+  d.value=(v.length>6||/[A-Z]/.test(v))&&v.length>4?v.slice(0,4)+'-'+v.slice(4):v;
+  var ok=/^\d{6}$/.test(v)||(v.length===8&&/^[A-Z0-9]{8}$/.test(v));
+  var code=v.length===8?v.slice(0,4)+'-'+v.slice(4):v;
+  if(ok){cur=makeToken(SECRET,code);o.textContent=cur;o.classList.remove('empty');c.disabled=false}
+  else{cur='';o.textContent='Token akan muncul di sini';o.classList.add('empty');c.disabled=true}
+  c.textContent='Salin Token';
+});
+c.addEventListener('click',function(){
+  if(!cur)return;
+  var done=function(){c.textContent='Tersalin ✓';setTimeout(function(){c.textContent='Salin Token'},1500)};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(cur).then(done,function(){sel()})}else sel();
+  function sel(){var r=document.createRange();r.selectNodeContents(o);var s=getSelection();s.removeAllRanges();s.addRange(r);try{document.execCommand('copy');done()}catch(e){}}
+});
+</script>
+</body>
+</html>
