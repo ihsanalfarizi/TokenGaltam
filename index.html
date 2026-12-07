@@ -16,19 +16,20 @@ label{display:block;margin:0 0 8px;text-align:left;font-size:13px;font-weight:70
 input{display:block;width:100%;height:58px;padding:0 14px;font:800 24px/1 'Segoe UI',Arial,sans-serif;text-align:center;text-transform:uppercase;letter-spacing:3px;color:#000;background:#fff;border:3px solid #1E8E3E;border-radius:12px;outline:none}
 input:focus{border-color:#34C873;box-shadow:0 0 0 4px rgba(52,200,115,.25)}
 input::placeholder{color:#9AA5A0;font-weight:600;letter-spacing:1px;font-size:16px}
-.arrow{margin:14px 0 6px;color:#34C873;font-size:22px;line-height:1}
-.out{display:flex;align-items:center;justify-content:center;width:100%;min-height:62px;padding:10px 12px;font:800 26px/1.2 'Segoe UI',Arial,sans-serif;letter-spacing:2px;color:#0B3D1E;background:#E6F5EC;border-radius:12px;user-select:all;word-break:break-all}
-.out.empty{color:#7C8F86;font-size:18px;font-weight:600;letter-spacing:0;background:#26343B}
-button{display:block;width:100%;margin-top:14px;padding:14px;font:700 17px 'Segoe UI',Arial,sans-serif;color:#fff;background:linear-gradient(180deg,#1FA35C,#137E43);border:0;border-radius:12px;cursor:pointer}
+.arrow{margin:10px 0 4px;color:#34C873;font-size:18px;line-height:1}
+.out{display:flex;align-items:center;justify-content:center;width:100%;min-height:44px;padding:6px 10px;font:700 17px/1.2 'Segoe UI',Arial,sans-serif;letter-spacing:1.5px;color:#0B3D1E;background:#E6F5EC;border-radius:10px;user-select:all;word-break:break-all}
+.out.empty{color:#7C8F86;font-size:14px;font-weight:600;letter-spacing:0;background:#26343B}
+button{display:block;width:100%;margin-top:10px;padding:10px;font:700 15px 'Segoe UI',Arial,sans-serif;color:#fff;background:linear-gradient(180deg,#1FA35C,#137E43);border:0;border-radius:10px;cursor:pointer}
 button:hover{filter:brightness(1.08)}button:disabled{opacity:.4;cursor:not-allowed;filter:none}
-.warn{margin-top:18px;font-size:12px;color:#9FB0A8}
-.fixed{margin-top:22px;padding-top:18px;border-top:2px solid #26343B;text-align:left}
-.fixed h2{margin:0 0 4px;font-size:15px;color:#34C873;text-align:center}
-.fixed p{margin:0 0 12px;font-size:12px;color:#9FB0A8;text-align:center}
-.frow{display:flex;gap:8px;margin-bottom:8px}
-.frow code{flex:1;display:flex;align-items:center;justify-content:center;padding:10px 8px;font:800 17px/1.2 'Segoe UI',Arial,sans-serif;letter-spacing:1.5px;color:#0B3D1E;background:#E6F5EC;border-radius:10px;user-select:all}
-.frow button{width:auto;margin:0;padding:0 14px;font-size:14px;border-radius:10px}
-.fall{background:#26343B!important;border:2px solid #1E8E3E!important}
+.warn{margin-top:14px;font-size:12px;color:#9FB0A8}
+.fixed{margin-top:18px;padding-top:14px;border-top:2px solid #26343B;text-align:left}
+.fixed h2{margin:0 0 2px;font-size:13px;color:#34C873;text-align:center}
+.fixed p{margin:0 0 8px;font-size:11px;color:#9FB0A8;text-align:center}
+.frow{display:flex;gap:6px;margin-bottom:5px}
+.frow code{flex:1;display:flex;align-items:center;justify-content:center;padding:5px 6px;font:700 13px/1.2 'Segoe UI',Arial,sans-serif;letter-spacing:1px;color:#0B3D1E;background:#E6F5EC;border-radius:7px;user-select:all}
+.frow button{width:auto;margin:0;padding:0 10px;font-size:12px;border-radius:7px}
+.fixed-list{display:none}.fixed-list.show{display:block}.ftoggle{background:#26343B!important;border:2px solid #1E8E3E!important;padding:8px!important;font-size:13px!important;margin-top:0!important}
+.fall{background:#26343B!important;border:2px solid #1E8E3E!important;padding:7px!important;font-size:13px!important;margin-top:8px!important}
 </style>
 </head>
 <body>
@@ -43,12 +44,15 @@ button:hover{filter:brightness(1.08)}button:disabled{opacity:.4;cursor:not-allow
   <div class="fixed">
     <h2>5 Token Tetap</h2>
     <p>Valid di perangkat mana pun, tanpa kode perangkat.</p>
+    <button type="button" class="ftoggle" id="ft">Tampilkan 5 Token</button>
+    <div class="fixed-list" id="fl" style="margin-top:8px">
     <div class="frow"><code>GALTAM-EW8R-AGQU</code><button type="button" class="fcopy">Salin</button></div>
     <div class="frow"><code>GALTAM-PRLY-FRFS</code><button type="button" class="fcopy">Salin</button></div>
     <div class="frow"><code>GALTAM-LJV3-EY2X</code><button type="button" class="fcopy">Salin</button></div>
     <div class="frow"><code>GALTAM-GH3C-RXQW</code><button type="button" class="fcopy">Salin</button></div>
     <div class="frow"><code>GALTAM-5FFW-QUE8</code><button type="button" class="fcopy">Salin</button></div>
     <button type="button" class="fall" id="fa">Salin Semua (5 token)</button>
+    </div>
   </div>
   <div class="warn">Jangan bagikan file ini ke siapa pun.</div>
 </main>
@@ -84,6 +88,7 @@ function copyText(t,btn,label){
   if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(done,fb);else fb();
 }
 [].forEach.call(document.querySelectorAll('.fcopy'),function(b,i){b.addEventListener('click',function(){copyText(FIXED[i],b,'Salin')})});
+document.getElementById('ft').addEventListener('click',function(){var l=document.getElementById('fl'),on=l.classList.toggle('show');this.textContent=on?'Sembunyikan Token':'Tampilkan 5 Token'});
 document.getElementById('fa').addEventListener('click',function(){copyText(FIXED.join('\n'),this,'Salin Semua (5 token)')});
 </script>
 </body>
